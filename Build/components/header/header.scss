@@ -243,6 +243,12 @@
             padding-left: var(--spacing-nav);
         }
 
+        // md to lg still shows the desktop bar, so it needs the spacing too.
+        @include media-breakpoint-between(md, lg) {
+            padding-right: var(--spacing-nav);
+            padding-left: var(--spacing-nav);
+        }
+
         @include media-breakpoint-down(md) {
             display: block;
             padding: 1.5rem 0 .5rem 1.5rem;
