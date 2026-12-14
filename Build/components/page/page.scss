@@ -144,7 +144,11 @@ a {
         }
     }
 
-    &.qsa_text__link{
+    // RTE content saved without the class must still look like a link
+    &.qsa_text__link,
+    p &:not([class]),
+    ul:not([class]) &:not([class]),
+    ol:not([class]) &:not([class]) {
         color: var(--color-primary);
         text-decoration: underline;
 
@@ -180,7 +184,7 @@ ul {
                 content: '';
                 display: inline-block;
                 position: absolute;
-                top: 25%;
+                top: calc(.5lh - 5px); // centre of the first line
                 left: -14px;
                 width: 10px;
                 height: 10px;
