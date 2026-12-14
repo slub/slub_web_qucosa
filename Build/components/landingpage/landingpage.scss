@@ -1,0 +1,239 @@
+//
+//    @tableOfContent
+//      1. Metadata list (doctype badge, title prominence)
+//      2. Link styling (hierarchy/license/URN links)
+//      3. "Beziehungen" clickable-area spacing
+//      4. Author/editor prominence, above the title
+//      5. AutorIn/HerausgeberIn affiliation hover box (#2047 item 2)
+
+
+// @section 1. Metadata list
+
+.qsa_landingpage .tx-dpf-metadata {
+
+    // Doctype badge above the title (#2040) — dt/dd.doctype hooks come from
+    // the tx_dpf_metadata wrap (dpf upgrade wizard dpfFixLandingPageLayoutMetadata)
+    dt.doctype {
+        display: none;
+    }
+
+    dd.doctype {
+        display: inline-block;
+        margin-bottom: var(--spacing-xs);
+        padding: 4px 8px;
+        font-size: $font-size-captions;
+        line-height: 1;
+        letter-spacing: .4px;
+        color: var(--color-white);
+        background-color: var(--color-primary);
+        border-radius: 12px;
+    }
+
+    // Title/subtitle prominence (#2040) — keep dt.title in the accessibility
+    // tree (visually hidden), drop the redundant subtitle label entirely
+    dt.title {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+    }
+
+    dt.subtitle {
+        display: none;
+    }
+
+    dd.title {
+        margin: 0 0 var(--spacing-xs) 0;
+        font-size: 1.8em;
+        line-height: 1.2;
+        font-weight: 600;
+    }
+
+    dd.subtitle {
+        margin-bottom: var(--spacing-s);
+        font-weight: 600;
+        color: var(--color-gray-600);
+    }
+}
+
+// @section 2. Link styling (#2040) — hierarchy/license/URN links render as
+// plain <a> with no .qsa_text__link class, so page.scss's global
+// a:not(.qsa_text__link) rule makes them inherit surrounding text color and
+// lose their underline. Restore standard link/visited coloring, scoped to
+// this container so download and related-item buttons (styled separately in
+// button.scss) are unaffected.
+// .tx-dlf-tools-related-items-page (the "contained items"/constituent list,
+// getRelatedItems() — Jahresspiegel-style child docs) missed this fix
+// originally, only .tx-dpf-metadata/.tx-dpf-parentlink were scoped. Scoped by
+// its own span class, not the wider .tx-dlf-toolbox, since that class is
+// shared with the download buttons (styled separately in button.scss:158) —
+// widening to .tx-dlf-toolbox would repaint those buttons too.
+.qsa_landingpage .tx-dpf-metadata a:not(.qsa_text__link),
+.qsa_landingpage .tx-dlf-tools-related-items-page a:not(.qsa_text__link) {
+    color: blue;
+    text-decoration: underline;
+
+    &:visited {
+        color: orange;
+    }
+
+    // License link icon (dd.licence's <img><text>) inherits the anchor's
+    // underline, drawing a line under the icon too (#2040).
+    // text-decoration:none on a descendant breaks the decorating box in
+    // CSS3 Text Decoration - the line stops under the icon without
+    // touching the anchor's own rule.
+    img {
+        text-decoration: none;
+    }
+}
+
+// License icon-to-label gap (#2040): the tx_dpf_metadata wrap (dpfRemoveLicenceIconGapUnderline)
+// removes the literal &nbsp; that used to sit between icon and label - it was a real
+// text character inside the underlined <a>, always underlined regardless of the img
+// rule above. Restore the visual gap via margin instead, which text-decoration never
+// paints under.
+.qsa_landingpage dd.licence img {
+    margin-right: .35em;
+}
+
+// Usage notes text block (#2040): a separate content element that follows the
+// landing page plugin. The space above it belongs to the block itself, so it
+// keeps its distance to both the relation list and the download buttons.
+.qsa_content-area__body > .frame-type-list + .qsa_content-item__content {
+    padding-top: var(--spacing-s);
+}
+
+// @section 3. "Beziehungen" clickable-area spacing (#2040) — page.scss's
+// global a::after hit-area extends 15px above/below every link, bleeding
+// into neighboring dt/dd rows in this dense list. Shrink it here without
+// touching the shared global rule used elsewhere on the site.
+.qsa_landingpage .tx-dpf-parentlink a::after {
+    top: 0;
+    bottom: 0;
+}
+
+// @section 4. Author/editor prominence (#2040 item 4) — dt/dd.author and
+// dt/dd.editor hooks come from tx_dpf_metadata (author rows shipped with
+// class="author" already; editor rows get class="editor" from dpf upgrade
+// wizard dpfMoveEditorGroupsAboveTitle, which also moves both groups above
+// the title). Role label stays visible but small ("Rollen müssen sichtbar
+// sein" — ticket rejects the mouseover-only legacy behaviour); names render
+// side by side like the legacy system, prominent over the role.
+.qsa_landingpage .tx-dpf-metadata {
+    dt.author,
+    dt.editor {
+        margin-bottom: var(--spacing-3xs);
+        font-size: $font-size-captions;
+        font-weight: 400;
+        color: var(--color-gray-600);
+    }
+
+    dd.author,
+    dd.editor {
+        display: inline;
+        margin: 0;
+        font-size: 1.1em;
+        font-weight: 600;
+    }
+
+    dd.author + dd.author::before {
+        content: ", ";
+        font-weight: 400;
+    }
+
+    // .editor-list (not a bare ul) so qsa.scss's ul:not([class]) li::before
+    // circle-bullet rule doesn't also match and bleed its position/border/
+    // size through on the content property this rule sets.
+    ul.editor-list {
+        display: inline;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            display: inline;
+        }
+
+        li + li::before {
+            content: ", ";
+            font-weight: 400;
+        }
+    }
+
+    // No explicit line-break needed after the last dd.author/dd.editor: the
+    // next field's dt is block-level by default and starts a new line
+    // regardless of the inline dd's that precede it.
+}
+
+// @section 5. AutorIn/HerausgeberIn affiliation hover box (#2047 item 2) —
+// legacy (content.css, tx-dlf-metadata .affiliation) shows a personal name's
+// institution on hover as a small popover, driven by an
+// <span class="affiliation"> in the wrap. AutorIn already had the span at
+// all 3 positions (dd.author's value.override, tx_dpf_metadata uid 394/395,
+// affiliation1..3 fields, role="aut"-scoped). HerausgeberIn (personal
+// editor) never had the span at any position — dpf commit adding a parallel
+// affiliationEditor1..3 field family (role="edt"-scoped, the two roles don't
+// share one field family) and splicing the span into the editor-list <li>
+// wrap, same shape as dd.author. Institution roles (AutorIn/HerausgeberIn
+// (Institution)) use the same box through span.has-ids (#2051), filled with
+// their GND/ROR-ID. The box text for every role also carries the identifiers
+// (ORCID/GND/etc.) — there is no native title="" tooltip any more, so only
+// this one box style exists. The box is hidden with opacity, not visibility,
+// so assistive tech still reads its text.
+//
+// dd.author is a block-level dd, so position:relative lands directly on it.
+// dd.editor's names render as <li> inside .editor-list (an inline ul), so
+// the anchor for position:relative must be the <li> itself, not dd.editor —
+// anchoring on dd.editor would offset the box to the whole editor group's
+// corner instead of above the specific hovered name.
+//
+// Colors follow this stylesheet's own tokens, not legacy's literal #C00 red
+// — legacy's own content.css comment on this rule reads "Override
+// display:none... Should be removed when we use this in production", i.e.
+// that red box was left-over dev/debug styling, never a deliberate design
+// choice worth reproducing.
+.qsa_landingpage .tx-dpf-metadata {
+    dd.author,
+    .editor-list li,
+    .has-ids {
+        position: relative;
+        cursor: pointer;
+    }
+
+    .affiliation {
+        // The span carries an inline style="display:none" in the markup
+        // (opt-in default, same as legacy) — display:none always wins over
+        // visibility/opacity regardless of specificity, so it must be
+        // overridden here or the box never renders at all. Legacy's own rule
+        // has the identical override for the identical reason (content.css:
+        // "Override display: none at the element to opt-in").
+        display: block !important;
+
+        position: absolute;
+        top: -2.2em;
+        left: 0;
+        z-index: 1;
+
+        padding: 4px 8px;
+        margin: 0;
+
+        border-radius: 4px;
+        background-color: var(--color-primary);
+        color: var(--color-white);
+        font-size: $font-size-captions;
+        font-weight: 400;
+        white-space: nowrap;
+
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .15s ease-in-out;
+    }
+
+    // Don't show an empty box when a name has no affiliation data.
+    dd.author:hover .affiliation:not(:empty),
+    .editor-list li:hover .affiliation:not(:empty),
+    .has-ids:hover .affiliation:not(:empty) {
+        opacity: 1;
+    }
+}
