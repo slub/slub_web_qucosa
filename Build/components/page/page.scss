@@ -152,6 +152,11 @@ a {
         color: var(--color-primary);
         text-decoration: underline;
 
+        // no enlarged hit area in running text, it covers the lines above and below
+        &::after {
+            content: none;
+        }
+
         &:hover,
         &:focus {
             color: blue;
