@@ -32,7 +32,7 @@
             </trans-unit>
             <trans-unit id="tx_slubwebqucosa.footer" xml:space="preserve">
 			    <source>An offer of the Saxon State Library - Dresden State and University Library</source>
-                <target>Ein Angebot der Sächsischen Landesbibliothek - Staats- und Universitätsbibliothek Dresden</target>
+                <target>Ein Angebot der Sächsischen Landesbibliothek – Staats- und Universitätsbibliothek Dresden</target>
 		    </trans-unit>
             <trans-unit id="tx_slubwebqucosa.search.placeholder" xml:space="preserve">
 			    <source>Search in a large number of records</source>
@@ -486,6 +486,38 @@
 				<source>What's the next step?</source>
 				<target>Wie geht es jetzt weiter?</target>
 			</trans-unit>
+		<trans-unit id="tx_slubwebqucosa.search.button" xml:space="preserve">
+			<source>Search</source>
+			<target>Suche</target>
+		</trans-unit>
+		<trans-unit id="tx_slubwebqucosa.search.removeRow" xml:space="preserve">
+			<source>Remove</source>
+			<target>Entfernen</target>
+		</trans-unit>
+		<trans-unit id="tx_slubwebqucosa.search.doctype" xml:space="preserve">
+			<source>Publication type</source>
+			<target>Publikationstyp</target>
+		</trans-unit>
+		<trans-unit id="tx_slubwebqucosa.search.sort" xml:space="preserve">
+			<source>Sort order</source>
+			<target>Sortierung</target>
+		</trans-unit>
+		<trans-unit id="tx_slubwebqucosa.search.sort.relevance" xml:space="preserve">
+			<source>Relevance</source>
+			<target>Relevanz</target>
+		</trans-unit>
+		<trans-unit id="tx_slubwebqucosa.search.sort.newest" xml:space="preserve">
+			<source>Newest first</source>
+			<target>Neueste zuerst</target>
+		</trans-unit>
+		<trans-unit id="tx_slubwebqucosa.search.sort.titleAsc" xml:space="preserve">
+			<source>Alphabetical (A-Z)</source>
+			<target>Alphabetisch (A-Z)</target>
+		</trans-unit>
+		<trans-unit id="tx_slubwebqucosa.search.sort.titleDesc" xml:space="preserve">
+			<source>Alphabetical (Z-A)</source>
+			<target>Alphabetisch (Z-A)</target>
+		</trans-unit>
         </body>
     </file>
 </xliff>

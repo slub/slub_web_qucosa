@@ -7,9 +7,9 @@
                 </h1>
             </div>
 
-            <form method="get" action="/suche" class="qsa_search-header__search-wrapper{f:if(condition: '{extended}', then: ' qsa_search-header__search-wrapper--hidden')}">
+            <form method="get" action="{f:uri.page(pageUid: settings.searchResultsPid)}" class="qsa_search-header__search-wrapper{f:if(condition: '{extended}', then: ' qsa_search-header__search-wrapper--hidden')}">
                 <div class="qsa_search-header__search">
-                    <label class="sr-only" for="searchHeaderSearch">{f:translate(key: 'tx_slubwebqucosa.search.placeholder', extensionName: 'slub_web_qucosa')}</label>
+                    <label class="sr-only" for="searchHeaderSearch"><f:translate key="tx_slubwebqucosa.search.placeholder" extensionName="slub_web_qucosa"/></label>
                     <input type="text"
                            name="tx_dpf_frontendsearch[query][fulltext]"
                            class="autocomplete"
@@ -17,19 +17,19 @@
                            placeholder="{f:translate(key: 'tx_slubwebqucosa.search.placeholder', extensionName: 'slub_web_qucosa')}" id="searchHeaderSearch"
                            value="{query.fulltext}"/>
 
-                    <button type="submit" aria-label="Suche">
-                        <span class="sr-only">Suche starten</span>
+                    <button type="submit" aria-label="{f:translate(key: 'tx_slubwebqucosa.search.button', extensionName: 'slub_web_qucosa')}">
+                        <span class="sr-only"><f:translate key="tx_slubwebqucosa.search.start" extensionName="slub_web_qucosa"/></span>
                         <f:render partial="Icon" arguments="{icon:'search'}" />
                     </button>
 
-                    <button class="qsa_search-header__search__reset btn-outline__without" type="button" aria-label="Sucheintrag löschen">
-                        <span class="sr-only">Sucheintrag löschen</span>
+                    <button class="qsa_search-header__search__reset btn-outline__without" type="button" aria-label="{f:translate(key: 'tx_slubwebqucosa.search.remove', extensionName: 'slub_web_qucosa')}">
+                        <span class="sr-only"><f:translate key="tx_slubwebqucosa.search.remove" extensionName="slub_web_qucosa"/></span>
                         <f:render partial="Icon" arguments="{icon:'close'}" />
                     </button>
                 </div>
             </form>
 
-            <form method="get" action="/suche/erweitert" class="qsa_search-header__advanced-search{f:if(condition: '{extended}', then: ' qsa_search-header__advanced-search--expanded')}">
+            <form method="get" action="{f:uri.action(action: 'extendedSearch', pageUid: settings.searchResultsPid, noCacheHash: 1)}" class="qsa_search-header__advanced-search{f:if(condition: '{extended}', then: ' qsa_search-header__advanced-search--expanded')}">
                 <div class="row qsa_search-header__advanced-search-row qsa_search-header__advanced-search__container{f:if(condition: '{extended}', then: ' qsa_search-header__advanced-search__container--expanded')}">
                     <div class="col-12 col-xl-8 qsa_search-header__advanced-search--expanded-fields">
                         <div class="qsa_search-header__advanced-search-inputs">
@@ -46,12 +46,12 @@
                                         <input type="text" class="qsa_field-query-value qsa_input-group__input qsa_input-group__input-text"
                                                name="tx_dpf_frontendsearch[fields][{it.index}][value]" value="{row.value}"/>
                                         <f:if condition="{it.index} > 0">
-                                            <button type="button" class="qsa_btn__link qsa_field-query-remove" aria-label="Entfernen" onclick="this.closest('.qsa_field-query-row').remove();">&times;</button>
+                                            <button type="button" class="qsa_btn__link qsa_field-query-remove" aria-label="{f:translate(key: 'tx_slubwebqucosa.search.removeRow', extensionName: 'slub_web_qucosa')}" onclick="this.closest('.qsa_field-query-row').remove();">&times;</button>
                                         </f:if>
                                     </div>
                                 </f:for>
                             </div>
-                            <button type="button" class="qsa_btn__link" id="addFieldQueryRow" style="display: block; margin-bottom: var(--spacing);">+ <f:translate key="search.form.addField" extensionName="slub_web_qucosa" /></button>
+                            <button type="button" class="qsa_btn__link" id="addFieldQueryRow" data-remove-label="{f:translate(key: 'tx_slubwebqucosa.search.removeRow', extensionName: 'slub_web_qucosa')}" style="display: block; margin-bottom: var(--spacing);">+ <f:translate key="search.form.addField" extensionName="slub_web_qucosa" /></button>
                             <script>
                                 (function() {
                                     document.getElementById('addFieldQueryRow').addEventListener('click', function() {
@@ -67,7 +67,7 @@
                                             var removeBtn = document.createElement('button');
                                             removeBtn.type = 'button';
                                             removeBtn.className = 'qsa_btn__link qsa_field-query-remove';
-                                            removeBtn.setAttribute('aria-label', 'Entfernen');
+                                            removeBtn.setAttribute('aria-label', document.getElementById('addFieldQueryRow').dataset.removeLabel);
                                             removeBtn.innerHTML = '&times;';
                                             removeBtn.addEventListener('click', function() {
                                                 row.remove();
@@ -79,11 +79,11 @@
                                 })();
                             </script>
                             <div class="qsa_select qsa_select__header">
-                                <span class="qsa_select__label sr-only" id="documentType">Publikationstyp</span>
+                                <span class="qsa_select__label sr-only" id="documentType"><f:translate key="tx_slubwebqucosa.search.doctype" extensionName="slub_web_qucosa"/></span>
                                 <div class="qsa_select__wrapper  qsa_select__wrapper-header" data-required="" data-showinsummary="">
                                     <select name="tx_dpf_frontendsearch[query][doctype]" id="doctype"
                                             style="height: 50px; width: 100%; padding: 0 12px; font-family: inherit; color: var(--color-gray-500); background-color: var(--color-input-background); border: 1px solid var(--color-gray-300); border-radius: 8px; box-sizing: border-box;">
-                                        <option value="" {f:if(condition: '{query.doctype}', then: '', else: 'selected="selected"')}>Publikationstyp</option>
+                                        <option value="" {f:if(condition: '{query.doctype}', then: '', else: 'selected="selected"')}><f:translate key="tx_slubwebqucosa.search.doctype" extensionName="slub_web_qucosa"/></option>
                                         <f:for each="{searchDocTypes}" as="label" key="value">
                                             <option value="{value}" {f:if(condition: '{query.doctype} == {value}', then: 'selected="selected"')}>{label}</option>
                                         </f:for>
@@ -117,11 +117,11 @@
 
                     <div class="col-12 qsa_search-header__advanced-search-footer">
 
-                        <a class="qsa_btn__link reset" href="/suche/erweitert" onclick="var f=this.closest('form');var clear=function(){f.querySelectorAll('input[type=text]').forEach(function(i){i.value='';i.setAttribute('data-empty','true');});};var resetRows=function(){var rows=f.querySelectorAll('.qsa_field-query-row');rows.forEach(function(r,idx){if(idx>0){r.remove();}else{r.querySelector('.qsa_field-query-name').selectedIndex=0;}});};var resetDoctype=function(){var d=f.querySelector('#doctype');if(d){d.selectedIndex=0;}};clear();resetRows();resetDoctype();setTimeout(function(){clear();resetDoctype();},0);setTimeout(function(){clear();resetDoctype();},50);setTimeout(function(){clear();resetDoctype();},250);return false;">
+                        <a class="qsa_btn__link reset" href="{f:uri.action(action: 'extendedSearch', pageUid: settings.searchResultsPid, noCacheHash: 1)}" onclick="var f=this.closest('form');var clear=function(){f.querySelectorAll('input[type=text]').forEach(function(i){i.value='';i.setAttribute('data-empty','true');});};var resetRows=function(){var rows=f.querySelectorAll('.qsa_field-query-row');rows.forEach(function(r,idx){if(idx>0){r.remove();}else{r.querySelector('.qsa_field-query-name').selectedIndex=0;}});};var resetDoctype=function(){var d=f.querySelector('#doctype');if(d){d.selectedIndex=0;}};clear();resetRows();resetDoctype();setTimeout(function(){clear();resetDoctype();},0);setTimeout(function(){clear();resetDoctype();},50);setTimeout(function(){clear();resetDoctype();},250);return false;">
                            {f:translate(key: 'tx_slubwebqucosa.search.reset', extensionName: 'slub_web_qucosa')}
                         </a>
 
-                        <a id="closeAdvanced" class="qsa_btn__link" href="/suche">{f:translate(key: 'tx_slubwebqucosa.search.closeExtendedSearch', extensionName: 'slub_web_qucosa')}</a>
+                        <a id="closeAdvanced" class="qsa_btn__link" href="{f:uri.page(pageUid: settings.searchResultsPid)}">{f:translate(key: 'tx_slubwebqucosa.search.closeExtendedSearch', extensionName: 'slub_web_qucosa')}</a>
                     </div>
                 </div>
             </form>
@@ -144,12 +144,12 @@
 
                 <f:if condition="{resultList.total} > 0">
                     <div class="qsa_search-result__filter-sort">
-                        <label for="searchSortSelect" class="sr-only">Sortierung</label>
+                        <label for="searchSortSelect" class="sr-only"><f:translate key="tx_slubwebqucosa.search.sort" extensionName="slub_web_qucosa"/></label>
                         <select id="searchSortSelect" onchange="var re=/tx_dpf_frontendsearch(%5B|\[)(sort|from)(%5D|\])/;var parts=window.location.search.replace(/^\?/, '').split('&').filter(function(p){return p &amp;&amp; !re.test(p) &amp;&amp; p.indexOf('cHash')!==0;});parts.push('tx_dpf_frontendsearch[sort]=' + encodeURIComponent(this.value));window.location.href=window.location.pathname + '?' + parts.join('&');">
-                            <option value="" {f:if(condition: '{criteria.sort}', then: '', else: 'selected="selected"')}>Relevanz</option>
-                            <option value="year" {f:if(condition: '{criteria.sort} == \'year\'', then: 'selected="selected"')}>Neueste zuerst</option>
-                            <option value="title_asc" {f:if(condition: '{criteria.sort} == \'title_asc\'', then: 'selected="selected"')}>Alphabetisch (A-Z)</option>
-                            <option value="title_desc" {f:if(condition: '{criteria.sort} == \'title_desc\'', then: 'selected="selected"')}>Alphabetisch (Z-A)</option>
+                            <option value="" {f:if(condition: '{criteria.sort}', then: '', else: 'selected="selected"')}><f:translate key="tx_slubwebqucosa.search.sort.relevance" extensionName="slub_web_qucosa"/></option>
+                            <option value="year" {f:if(condition: '{criteria.sort} == \'year\'', then: 'selected="selected"')}><f:translate key="tx_slubwebqucosa.search.sort.newest" extensionName="slub_web_qucosa"/></option>
+                            <option value="title_asc" {f:if(condition: '{criteria.sort} == \'title_asc\'', then: 'selected="selected"')}><f:translate key="tx_slubwebqucosa.search.sort.titleAsc" extensionName="slub_web_qucosa"/></option>
+                            <option value="title_desc" {f:if(condition: '{criteria.sort} == \'title_desc\'', then: 'selected="selected"')}><f:translate key="tx_slubwebqucosa.search.sort.titleDesc" extensionName="slub_web_qucosa"/></option>
                         </select>
                     </div>
                 </f:if>

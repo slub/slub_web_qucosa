@@ -98,6 +98,15 @@
             &__link {
                 color: var(--color-text-color-inverted);
 
+                // Stacked column on desktop: the global 48px touch target overlaps the
+                // neighbouring links, so keep it to the link itself.
+                @media only screen and (min-width: 1137px) {
+                    &::after {
+                        top: 0;
+                        height: 100%;
+                    }
+                }
+
                 &:hover {
                     border-bottom: 1px solid var(--color-text-color-inverted);
                 }

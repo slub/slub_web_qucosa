@@ -370,6 +370,30 @@
 		<trans-unit id="tx_slubwebqucosa.wizard.finish.next_steps" xml:space="preserve">
 			<source>What's the next step?</source>
 		</trans-unit>
+		<trans-unit id="tx_slubwebqucosa.search.button" xml:space="preserve">
+			<source>Search</source>
+		</trans-unit>
+		<trans-unit id="tx_slubwebqucosa.search.removeRow" xml:space="preserve">
+			<source>Remove</source>
+		</trans-unit>
+		<trans-unit id="tx_slubwebqucosa.search.doctype" xml:space="preserve">
+			<source>Publication type</source>
+		</trans-unit>
+		<trans-unit id="tx_slubwebqucosa.search.sort" xml:space="preserve">
+			<source>Sort order</source>
+		</trans-unit>
+		<trans-unit id="tx_slubwebqucosa.search.sort.relevance" xml:space="preserve">
+			<source>Relevance</source>
+		</trans-unit>
+		<trans-unit id="tx_slubwebqucosa.search.sort.newest" xml:space="preserve">
+			<source>Newest first</source>
+		</trans-unit>
+		<trans-unit id="tx_slubwebqucosa.search.sort.titleAsc" xml:space="preserve">
+			<source>Alphabetical (A-Z)</source>
+		</trans-unit>
+		<trans-unit id="tx_slubwebqucosa.search.sort.titleDesc" xml:space="preserve">
+			<source>Alphabetical (Z-A)</source>
+		</trans-unit>
         </body>
     </file>
 </xliff>

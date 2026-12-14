@@ -25,3 +25,6 @@ lib.navsearch {
         }
     }
 }
+
+# Search links in page templates (hero) must follow the current language.
+page.10.settings.searchResultsPid = {$plugin.tx_dpf.settings.searchResultsPid}
