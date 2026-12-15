@@ -29,6 +29,11 @@
         border-radius: 12px;
     }
 
+    // Second pill (Zweitveröffentlichung) next to the doctype pill (#2051)
+    dd.doctype + dd.doctype {
+        margin-left: var(--spacing-xs);
+    }
+
     // Title/subtitle prominence (#2040) — keep dt.title in the accessibility
     // tree (visually hidden), drop the redundant subtitle label entirely
     dt.title {

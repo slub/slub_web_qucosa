@@ -194,6 +194,11 @@
         }
     }
 
+    // Air between the download button and the list of contributions below (#2051).
+    & + & {
+        margin-top: var(--spacing-s);
+    }
+
     // Links stay inline so only the link text is clickable, not the whole row (#2040).
     .tx-dlf-tools-related-items-page {
         li + li {
