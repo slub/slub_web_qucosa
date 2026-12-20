@@ -225,7 +225,7 @@ lib.langnav {
                 typolink {
                     parameter.data = page:uid
                     additionalParams = &L=0 || &L=1
-                    ATagParams = hreflang="de-DE" data-iso-label="DE" class="qsa_dropdown__link" || hreflang="en-GB" data-iso-label="EN" class="qsa_dropdown__link"
+                    ATagParams = hreflang="de-DE" data-iso-label="DE" class="qsa_dropdown__link" || hreflang="en-US" data-iso-label="EN" class="qsa_dropdown__link"
                     addQueryString = 1
                     addQueryString.exclude = L,id,no_cache
                     addQueryString.method = GET
@@ -239,7 +239,7 @@ lib.langnav {
             linkWrap = <li class="qsa_dropdown__item">|</li>
             stdWrap{
                 typolink{
-                    ATagParams = hreflang="de-DE" data-iso-label="DE" class="qsa_dropdown__link qsa_dropdown__link--selected" || hreflang="en-GB" data-iso-label="EN" class="qsa_dropdown__link qsa_dropdown__link--selected"
+                    ATagParams = hreflang="de-DE" data-iso-label="DE" class="qsa_dropdown__link qsa_dropdown__link--selected" || hreflang="en-US" data-iso-label="EN" class="qsa_dropdown__link qsa_dropdown__link--selected"
                 }
             }
         }
