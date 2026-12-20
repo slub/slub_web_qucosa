@@ -38,6 +38,14 @@ $tmp_slub_web_qucosa_columns = [
             'default' => '1',
         ],
     ],
+    'bookmarks_disabled' => [
+        'exclude' => 0,
+        'label' => 'Merkliste deaktivieren',
+        'config' => [
+            'type' => 'check',
+            'default' => '1',
+        ],
+    ],
     'publication_date' => [
         'exclude' => 0,
         'label' => 'Veröffentlichungsdatum',
@@ -64,7 +72,7 @@ $tmp_slub_web_qucosa_columns = [
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addFieldsToPalette(
     'pages',
     'layout',
-    'sharing_enabled',
+    'sharing_enabled,bookmarks_disabled',
     'before:newUntil'
 );
 
