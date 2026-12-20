@@ -35,20 +35,6 @@ class Select {
         this.positionLabel()
         this.changeDefaultLanguage()
         this.createCustomSelects()
-
-        const selectChange = new Event('change');
-        const sortingSelect = document.querySelector('select[name="tx_find_find[sort]"]')
-
-        if(sortingSelect) {
-            const sortingSelectWrapper = sortingSelect.closest('div')
-            const options = sortingSelectWrapper.querySelectorAll('.qsa_select__custom-option')
-
-            options.forEach(option => {
-                option.addEventListener('click', e => {
-                    sortingSelect.dispatchEvent(selectChange)
-                })
-            })
-        }
     }
 
     createCustomSelects () {

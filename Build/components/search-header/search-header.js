@@ -155,12 +155,6 @@ class SearchHeader {
     }
 
     resetHeaderForms () {
-        const sortingSelect = document.querySelector('select[name="tx_find_find[sort]"]')
-
-        sortingSelect.addEventListener('change',  () => {
-            console.log('select changed')
-            sortingSelect.closest('form').submit()
-        })
         const headerReset = document.querySelector('#resetSimpleSearch')
 
         if (headerReset) {
