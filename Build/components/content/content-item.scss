@@ -46,6 +46,13 @@
     &__body {
         font-family: Assistant, sans-serif;
 
+        // List items read at paragraph size
+        ul:not([class]) li,
+        ol:not([class]) li {
+            font-size: var(--font-size-article);
+            line-height: 26px;
+        }
+
         @include media-breakpoint-down(sm) {
             max-width: 100%;
         }

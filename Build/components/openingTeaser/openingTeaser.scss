@@ -117,6 +117,10 @@
             }
         }
 
+        @include media-breakpoint-up(lg) {
+            @include page-edge(padding-left);
+        }
+
         &--large {
             p {
                 overflow: hidden;
@@ -166,6 +170,10 @@
         padding: 24px;
         padding-right: 50px;
 
+        @include media-breakpoint-up(lg) {
+            @include page-edge(padding-left);
+        }
+
         @include media-breakpoint-down(md) {
             padding-right: 24px;
         }
@@ -194,6 +202,11 @@
         right: 24px;
         bottom: 24px;
         color: var(--color-primary);
+
+        @include media-breakpoint-up(lg) {
+            @include page-edge(right);
+        }
+
         transform: rotate(-90deg);
 
         @include media-breakpoint-down(md) {

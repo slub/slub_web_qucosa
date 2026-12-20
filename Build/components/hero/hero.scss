@@ -21,6 +21,12 @@
         background-color: var(--color-body-bg);
     }
 
+    // Desktop: height follows the viewport so there is no dead navy band
+    // above and below the search, and the image always covers the full hero.
+    @include media-breakpoint-up(lg) {
+        height: clamp(540px, 66vh, 660px);
+    }
+
     @include media-breakpoint-down(md) {
         overflow: hidden;
         height: 100%;
@@ -75,8 +81,15 @@
         left: 0;
         z-index: -1;
         min-height: 928px;
-        background: var(--color-gray-700);
+        background: var(--color-primary);
         pointer-events: none;
+
+        @include media-breakpoint-up(lg) {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 0;
+        }
 
         @include media-breakpoint-down(md) {
             transform: rotate(180deg);
@@ -213,5 +226,11 @@
     }
 }
 
+
+// Expander link: the in-place toggle (href="#") gets a chevron, the plain
+// link to the search page does not.
+.qsa_hero__link[href='#'] {
+    @include expander-chevron;
+}
 
 // end of hero.scss

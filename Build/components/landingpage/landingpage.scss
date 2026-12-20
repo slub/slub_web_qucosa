@@ -48,6 +48,11 @@
         display: none;
     }
 
+    // Values read in the same body face as the content pages (labels stay condensed)
+    dd:not(.title):not(.subtitle):not(.doctype):not(.author):not(.editor) {
+        font-family: $font-family-assistant;
+    }
+
     dd.title {
         margin: 0 0 var(--spacing-xs) 0;
         font-size: 1.8em;

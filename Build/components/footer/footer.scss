@@ -59,6 +59,12 @@
                     justify-content: center;
                 }
 
+                // Desktop: one row, last link on the same right edge as the header
+                @media only screen and (min-width: 1137px) {
+                    display: flex;
+                    gap: var(--spacing-s);
+                }
+
                 li {
                     &::before {
                         content: none;
@@ -70,6 +76,10 @@
                 display: inline-block;
                 margin-right: var(--spacing-s);
 
+                @media only screen and (min-width: 1137px) {
+                    margin-right: 0;
+                }
+
                 @media only screen and (max-width: 1136px) {
                     margin-right: 0;
                     margin-bottom: 5px;
@@ -80,7 +90,7 @@
                         margin-right: 10px;
                     }
 
-                    @include media-breakpoint-down(xs) {
+                    @include media-breakpoint-only(xs) {
                         display: block;
                     }
                 }

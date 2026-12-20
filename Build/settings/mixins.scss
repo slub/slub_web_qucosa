@@ -47,3 +47,19 @@
 }
 
 // end of _mixins.scss file
+
+// Page grid edge for full-bleed bands: text starts where the 1400px container
+// text starts (35px on screens up to 1440px, centred beyond that).
+@mixin page-edge($property) {
+    #{$property}: 35px;
+
+    @media (min-width: 1440px) {
+        #{$property}: calc(50% - 685px);
+    }
+}
+
+// Small white chevron for expander links on the navy search area
+@mixin expander-chevron {
+    padding-right: 1.5em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right .35em center / .8em;
+}

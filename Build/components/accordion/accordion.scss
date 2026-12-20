@@ -30,7 +30,7 @@
             transform: translateY(-2.5rem);
 
             @include media-breakpoint-up(md) {
-                transform: translateY(-5rem);
+                transform: translateY(-3.5rem);
             }
         }
 
@@ -109,7 +109,7 @@
         align-items: center;
         justify-content: space-between;
         width: 100%;
-        padding: 29px 0;
+        padding: 20px 0;
         font-size: 24px;
         color: var(--color-text-color);
         text-align: left;

@@ -4,7 +4,7 @@
 //
 
 .qsa_search-header {
-    min-height: 330px;
+    min-height: 290px;
     padding-right: 160px;
     padding-left: 160px;
 
@@ -278,5 +278,8 @@
     }
 }
 
-// end of search-header.scss
+#openAdvanced {
+    @include expander-chevron;
+}
 
+// end of search-header.scss

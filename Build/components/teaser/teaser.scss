@@ -11,10 +11,24 @@
 .qsa_teaser {
     background: var(--color-white);
 
+    // Desktop: full-bleed band like the opening teaser above it, content on the page grid
+    @include media-breakpoint-up(lg) {
+        max-width: none;
+        margin-right: 0;
+        margin-left: 0;
+        @include page-edge(padding-right);
+        @include page-edge(padding-left);
+    }
+
     &__content {
         display: flex;
         justify-content: space-between;
         padding: var(--spacing) var(--spacing-s);
+
+        @include media-breakpoint-up(lg) {
+            padding-right: 0;
+            padding-left: 0;
+        }
 
         @include media-breakpoint-down(md) {
             flex-direction: column;
@@ -47,7 +61,7 @@
                 }
             }
 
-            @include media-breakpoint-down(xs) {
+            @include media-breakpoint-only(xs) {
                 flex-direction: column;
             }
 
@@ -66,7 +80,7 @@
                 line-height: 1.4; // 20px / 14(font-size-small)
                 color: var(--color-text-color);
 
-                @include media-breakpoint-down(xs) {
+                @include media-breakpoint-only(xs) {
                     margin: 0;
                     margin-top: 1rem;
                 }
