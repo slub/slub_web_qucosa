@@ -42,14 +42,6 @@
                 <source>Adds text with caption</source>
                 <target>Fügt Text mit Überschrift hinzu</target>
             </trans-unit>
-            <trans-unit id="tx_slubwebqucosa_sidebarimage.label">
-                <source>Sidebar Image</source>
-                <target>Sidebar Bild</target>
-            </trans-unit>
-            <trans-unit id="tx_slubwebqucosa_sidebarimage.description">
-                <source>Adds an image for the sidebar</source>
-                <target>Fügt ein Bild für die Sidebar hinzu</target>
-            </trans-unit>
             <trans-unit id="tx_slubwebqucosa_sidebarlinks.label">
                 <source>Sidebar Links</source>
                 <target>Sidebar - Linksammlung</target>

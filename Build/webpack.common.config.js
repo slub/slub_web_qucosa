@@ -116,9 +116,6 @@ module.exports = {
                     from: './components/carousel/assets', to: 'Images/carousel'
                 },
                 {
-                    from: './components/content/assets', to: 'Images/content'
-                },
-                {
                     from: './components/flip-card/assets', to: 'Images/flip-card'
                 },
                 {

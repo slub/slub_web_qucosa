@@ -202,10 +202,6 @@
 			    <source>More recent publications</source>
                 <target>Mehr aktuelle Veröffentlichungen</target>
 		    </trans-unit>
-            <trans-unit id="tx_slubwebqucosa.sidebar_image.show" xml:space="preserve">
-			    <source>Show image</source>
-                <target>Bild ansehen</target>
-		    </trans-unit>
             <trans-unit id="tx_slubwebqucosa.sidebar_teaser.more" xml:space="preserve">
 			    <source>More</source>
                 <target>Mehr</target>

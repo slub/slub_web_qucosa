@@ -26,42 +26,6 @@ class ContentSidebar {
 
     init () {
         this.toggleSidebar()
-
-        console.log('lightbox loaded')
-        // eslint-disable-next-line no-unused-vars,no-undef
-        const lightbox = new SimpleLightbox('.lightbox a')
-        lightbox.on('shown.simplelightbox', function () {
-            const closeButton = document.querySelectorAll('.sl-close')
-            const caption = document.querySelectorAll('.sl-caption')
-            const prevButton = document.querySelectorAll('.sl-prev')
-            const nextButton = document.querySelectorAll('.sl-next')
-            const image = document.querySelector('.qsa_sidebar__image-wrapper-toggle')
-
-            closeButton.forEach(button => {
-                button.setAttribute('aria-label', 'Bildergalerie schließen')
-
-                button.setAttribute('tabindex', '1')
-
-                // leave focus on the element
-                button.addEventListener('click', () => {
-                    image.focus()
-                    button.setAttribute('tabindex', '0')
-                })
-            })
-
-            caption.forEach(caption => {
-                const currentText = caption.innerHTML
-                caption.innerHTML = '<p>' + currentText + '</p>'
-            })
-
-            prevButton.forEach(button => {
-                button.setAttribute('aria-label', 'Nächstes Bild anzeigen')
-            })
-
-            nextButton.forEach(button => {
-                button.setAttribute('aria-label', 'Vorheriges Bild anzeigen')
-            })
-        })
     }
 
     toggleSidebar () {

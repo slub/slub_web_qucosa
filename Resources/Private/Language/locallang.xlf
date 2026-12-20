@@ -167,9 +167,6 @@
 		<trans-unit id="tx_slubwebqucosa.header_teaser.more" xml:space="preserve">
 			<source>More recent publications</source>
 		</trans-unit>
-		<trans-unit id="tx_slubwebqucosa.sidebar_image.show" xml:space="preserve">
-			<source>Show image</source>
-		</trans-unit>
 		<trans-unit id="tx_slubwebqucosa.sidebar_teaser.more" xml:space="preserve">
 			<source>More</source>
 		</trans-unit>

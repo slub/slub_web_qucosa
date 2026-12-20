@@ -86,37 +86,6 @@
         }
     }
 
-    &__image-wrapper {
-        display: flex;
-        position: relative;
-        width: fit-content;
-
-        .qsa_icon {
-            position: absolute;
-            right: 10px;
-            bottom: 10px;
-            width: 40px;
-            height: 40px;
-            color: white;
-        }
-
-        &-caption {
-            height: 16px;
-            margin-top: 8px;
-            font-size: var(--font-size-captions);
-            line-height: 16px;
-            letter-spacing: .4px;
-            color: var(--color-gray-500);
-        }
-
-        &-toggle {
-            &:focus,
-            &.tabbed-img {
-                outline: 3px solid #040000;
-            }
-        }
-    }
-
     &__area {
         margin-bottom: 32px;
         padding-bottom: 32px;

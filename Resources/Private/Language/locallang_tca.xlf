@@ -45,12 +45,6 @@
             <trans-unit id="tx_slubwebqucosa_text.description">
                 <source>Adds text with caption</source>
             </trans-unit>
-            <trans-unit id="tx_slubwebqucosa_sidebarimage.label">
-                <source>Sidebar Image</source>
-            </trans-unit>
-            <trans-unit id="tx_slubwebqucosa_sidebarimage.description">
-                <source>Adds an image for the sidebar</source>
-            </trans-unit>
             <trans-unit id="tx_slubwebqucosa_sidebarlinks.label">
                 <source>Sidebar Links</source>
             </trans-unit>

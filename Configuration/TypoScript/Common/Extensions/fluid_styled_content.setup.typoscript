@@ -80,21 +80,6 @@ tt_content {
         }
     }
 
-    # Sidebar Image
-    tx_slubwebqucosa_sidebarimage < lib.contentElement
-    tx_slubwebqucosa_sidebarimage {
-        templateName = SidebarImage
-        dataProcessing {
-            10 = TYPO3\CMS\Frontend\DataProcessing\FilesProcessor
-            10 {
-                references {
-                    fieldName = image
-                }
-            }
-            100 = Xima\XmTools\DataProcessing\ContentElementFlexformProcessor
-        }
-    }
-
     # Sidebar Links
     tx_slubwebqucosa_sidebarlinks < lib.contentElement
     tx_slubwebqucosa_sidebarlinks {
