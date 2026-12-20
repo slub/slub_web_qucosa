@@ -8,7 +8,6 @@
             id="accordionItem{data.uid}"
             data-id="c{data.uid}"
             data-type="default"
-            aria-label="Akkordeon-Eintrag öffnen"
             aria-controls="accordionSection{data.uid}">
         <span class="h4 qsa_accordion__btn-description">
             {data.header}
@@ -22,7 +21,7 @@
     </button>
     <div class="qsa_accordion__panel"
          id="accordionSection{data.uid}"
-         aria-labelledby="accordionItem-{data.uid}">
+         aria-labelledby="accordionItem{data.uid}">
         <f:format.raw>{data.bodytext}</f:format.raw>
     </div>
 </div>

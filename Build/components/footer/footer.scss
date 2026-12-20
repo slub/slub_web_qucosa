@@ -99,6 +99,10 @@
                 color: var(--color-text-color-inverted);
                 // the hover border is reserved at rest, so hovering moves nothing
                 border-bottom: 1px solid transparent;
+                // WCAG 2.5.8: at least 24px target height
+                display: inline-flex;
+                align-items: center;
+                min-block-size: 24px;
                 padding-block: 3px;
 
                 // Stacked column on desktop: the global 48px touch target overlaps the

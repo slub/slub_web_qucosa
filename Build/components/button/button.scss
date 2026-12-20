@@ -121,6 +121,15 @@
         display: block;
     }
 }
+
+// The hint button holds only the hint text, so it shows with it (no empty button on desktop)
+.qsa_hint__button {
+    display: none;
+
+    @include media-breakpoint-down(md) {
+        display: block;
+    }
+}
 // @section 1.2 Button center
 .btn-center {
     display: flex;

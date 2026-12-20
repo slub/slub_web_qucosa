@@ -1,4 +1,4 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:v="http://typo3.org/ns/FluidTYPO3/Vhs/ViewHelpers" data-namespace-typo3-fluid="true">
 
 <f:layout name="Page"/>
 <f:section name="Header">
@@ -6,49 +6,57 @@
 </f:section>
 
 <f:section name="Main">
+    <f:variable name="sidebarHeader"><v:format.trim><f:cObject typoscriptObjectPath="lib.dynamicContent" data="{colPos: '10'}"/></v:format.trim></f:variable>
+    <f:variable name="sidebarBody"><v:format.trim><f:cObject typoscriptObjectPath="lib.dynamicContent" data="{colPos: '20'}"/></v:format.trim></f:variable>
     <main id="main-content" tabindex="-1">
         <div class="row qsa_content-area container">
-            <button class="qsa_content-area__sidebar-slider btn-outline--none"
-                 data-button="sidebarSlider"
-                 type="button"
-                 aria-label="{f:translate(key: 'tx_slubwebqucosa.sidebar.slider.aria')}"
-                 tabindex="0">
-                <f:render partial="Icon" arguments="{icon:'information'}" />
-            </button>
+            <f:if condition="{sidebarHeader} || {sidebarBody}">
+                <button class="qsa_content-area__sidebar-slider btn-outline--none"
+                     data-button="sidebarSlider"
+                     type="button"
+                     aria-label="{f:translate(key: 'tx_slubwebqucosa.sidebar.slider.aria', extensionName: 'slub_web_qucosa')}"
+                     tabindex="0">
+                    <f:render partial="Icon" arguments="{icon:'information'}" />
+                </button>
+            </f:if>
             <div class="col-12 col-lg-8 qsa_content-area__body">
                 <f:render partial="Breadcrumb" arguments="{_all}" />
                 <f:cObject typoscriptObjectPath="lib.dynamicContent" data="{colPos: '0'}"/>
             </div>
-            <div class="col-12 col-md-5 col-lg-4 qsa_content-area__sidebar">
-                <div class="qsa_sidebar">
-                    <div class="qsa_sidebar__content">
-                        <button class="qsa_content-area__sidebar-slider btn-outline--none"
-                                type="button"
-                             data-button="sidebarSlider"
-                             aria-label="{f:translate(key: 'tx_slubwebqucosa.sidebar.slider.aria')}"
-                             tabindex="0">
-                            <f:render partial="Icon" arguments="{icon:'close'}" />
-                        </button>
-                        <span class="qsa_sidebar__close"
-                              role="button"
-                              aria-label="{f:translate(key: 'tx_slubwebqucosa.sidebar.close.aria')}"
-                              tabindex="0">{f:translate(key: 'tx_slubwebqucosa.sidebar.close.label')}
-                        </span>
-                        <div class="qsa_sidebar__header">
-                            <f:cObject typoscriptObjectPath="lib.dynamicContent" data="{colPos: '10'}"/>
-                        </div>
-                        <div class="qsa_sidebar__body">
-                            <f:cObject typoscriptObjectPath="lib.dynamicContent" data="{colPos: '20'}"/>
-                        </div>
+            <f:if condition="{sidebarHeader} || {sidebarBody}">
+                <div class="col-12 col-md-5 col-lg-4 qsa_content-area__sidebar">
+                    <div class="qsa_sidebar">
+                        <div class="qsa_sidebar__content">
+                            <button class="qsa_content-area__sidebar-slider btn-outline--none"
+                                    type="button"
+                                 data-button="sidebarSlider"
+                                 aria-label="{f:translate(key: 'tx_slubwebqucosa.sidebar.slider.aria', extensionName: 'slub_web_qucosa')}"
+                                 tabindex="0">
+                                <f:render partial="Icon" arguments="{icon:'close'}" />
+                            </button>
+                            <span class="qsa_sidebar__close"
+                                  role="button"
+                                  aria-label="{f:translate(key: 'tx_slubwebqucosa.sidebar.close.aria', extensionName: 'slub_web_qucosa')}"
+                                  tabindex="0">{f:translate(key: 'tx_slubwebqucosa.sidebar.close.label', extensionName: 'slub_web_qucosa')}
+                            </span>
+                            <div class="qsa_sidebar__header">
+                                <f:format.raw>{sidebarHeader}</f:format.raw>
+                            </div>
+                            <div class="qsa_sidebar__body">
+                                <f:format.raw>{sidebarBody}</f:format.raw>
+                            </div>
 
+                        </div>
                     </div>
                 </div>
-            </div>
+            </f:if>
             <div class="col-12 qsa_content-area__footer">
                 <f:cObject typoscriptObjectPath="lib.dynamicContent" data="{colPos: '30'}"/>
-                <div role="button" data-button="sidebarSlider" tabindex="0">
-                    <span  class="qsa_hint__text">{f:translate(key: 'tx_slubwebqucosa.footer.sidebar_hint')} <f:render partial="Icon" arguments="{icon:'information'}" /> {f:translate(key: 'tx_slubwebqucosa.footer.sidebar_hint.right_side')}</span>
-                </div>
+                <f:if condition="{sidebarHeader} || {sidebarBody}">
+                    <button type="button" class="qsa_hint__button" data-button="sidebarSlider">
+                        <span  class="qsa_hint__text">{f:translate(key: 'tx_slubwebqucosa.footer.sidebar_hint', extensionName: 'slub_web_qucosa')} <f:render partial="Icon" arguments="{icon:'information'}" /> {f:translate(key: 'tx_slubwebqucosa.footer.sidebar_hint.right_side', extensionName: 'slub_web_qucosa')}</span>
+                    </button>
+                </f:if>
             </div>
         </div>
     </main>

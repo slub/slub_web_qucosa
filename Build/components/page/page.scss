@@ -89,9 +89,11 @@ body {
 }
 
 // outline for navigation with Tab
+// Two-tone ring: white outer + dark inner stays visible on dark and light surfaces.
 .tabbed {
-    box-shadow: inset 0 0 0 2px #040000;
-    outline: 0;
+    outline: 2px solid #fff;
+    outline-offset: -2px;
+    box-shadow: inset 0 0 0 4px #040000;
 }
 
 .no-scroll {
@@ -221,10 +223,19 @@ p {
     letter-spacing: .53px;
 }
 
+.qsa_hint__button {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: inherit;
+}
+
 .qsa_hint__text {
     font-family: Assistant, sans-serif;
     letter-spacing: .4px;
-    color: var(--color-gray-400);
+    color: var(--color-gray-500);
 }
 
 
