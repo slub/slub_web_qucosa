@@ -21,7 +21,7 @@
         display: inline-block;
         margin-bottom: var(--spacing-xs);
         padding: 4px 8px;
-        font-size: $font-size-captions;
+        font-size: $font-size-small;
         line-height: 1;
         letter-spacing: .4px;
         color: var(--color-white);
@@ -53,12 +53,26 @@
         font-size: 1.8em;
         line-height: 1.2;
         font-weight: 600;
+
+        // The assembler wraps the title in an h1 for the page outline;
+        // it keeps the look of the dd.
+        h1 {
+            margin: 0;
+            font: inherit;
+            color: inherit;
+        }
+    }
+
+    // The title block is a unit: separate it from the first field by more
+    // than the 16px that spaces its own parts.
+    dd.title + dt:not(.subtitle) {
+        margin-top: var(--spacing-s);
     }
 
     dd.subtitle {
         margin-bottom: var(--spacing-s);
         font-weight: 600;
-        color: var(--color-gray-600);
+        color: darken($gray-600, 20%);
     }
 }
 
@@ -76,11 +90,11 @@
 // widening to .tx-dlf-toolbox would repaint those buttons too.
 .qsa_landingpage .tx-dpf-metadata a:not(.qsa_text__link),
 .qsa_landingpage .tx-dlf-tools-related-items-page a:not(.qsa_text__link) {
-    color: blue;
+    color: var(--color-link);
     text-decoration: underline;
 
     &:visited {
-        color: orange;
+        color: var(--color-link-visited);
     }
 
     // License link icon (dd.licence's <img><text>) inherits the anchor's
@@ -129,9 +143,11 @@
     dt.author,
     dt.editor {
         margin-bottom: var(--spacing-3xs);
-        font-size: $font-size-captions;
+        font-size: $font-size-small;
         font-weight: 400;
-        color: var(--color-gray-600);
+        // --color-gray-600 (#979797) is 2.7:1 on the page background; this
+        // shade keeps the label quiet and passes 4.5:1.
+        color: darken($gray-600, 20%);
     }
 
     dd.author,
@@ -226,7 +242,7 @@
         border-radius: 4px;
         background-color: var(--color-primary);
         color: var(--color-white);
-        font-size: $font-size-captions;
+        font-size: $font-size-small;
         font-weight: 400;
         white-space: nowrap;
 
@@ -236,9 +252,14 @@
     }
 
     // Don't show an empty box when a name has no affiliation data.
+    // The assembler gives names with a box tabindex="0", so the box also
+    // opens on keyboard focus (WCAG 2.1.1).
     dd.author:hover .affiliation:not(:empty),
     .editor-list li:hover .affiliation:not(:empty),
-    .has-ids:hover .affiliation:not(:empty) {
+    .has-ids:hover .affiliation:not(:empty),
+    dd.author:focus .affiliation:not(:empty),
+    .editor-list li:focus .affiliation:not(:empty),
+    .has-ids:focus .affiliation:not(:empty) {
         opacity: 1;
     }
 }

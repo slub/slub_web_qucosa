@@ -94,6 +94,14 @@
                 <source>Add field</source>
                 <target>Feld hinzufügen</target>
             </trans-unit>
+            <trans-unit id="search.form.label.field" xml:space="preserve">
+                <source>Search field</source>
+                <target>Suchfeld</target>
+            </trans-unit>
+            <trans-unit id="search.form.label.value" xml:space="preserve">
+                <source>Search term</source>
+                <target>Suchbegriff</target>
+            </trans-unit>
             <trans-unit id="search.form.label.dateFrom" xml:space="preserve">
                 <source>Date</source>
                 <target>Datum</target>

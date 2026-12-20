@@ -97,6 +97,9 @@
 
             &__link {
                 color: var(--color-text-color-inverted);
+                // the hover border is reserved at rest, so hovering moves nothing
+                border-bottom: 1px solid transparent;
+                padding-block: 3px;
 
                 // Stacked column on desktop: the global 48px touch target overlaps the
                 // neighbouring links, so keep it to the link itself.

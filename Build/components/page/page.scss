@@ -281,3 +281,86 @@ table {
 }
 
 // end of page.scss file
+
+
+// Skip link (WCAG 2.4.1): hidden until a keyboard user focuses it
+a.qsa_skip-link {
+    position: absolute;
+    top: 0;
+    left: -9999px;
+    z-index: 1100;
+    padding: 8px 16px;
+    color: var(--color-white);
+    background-color: var(--color-primary);
+
+    &::after {
+        content: none;
+    }
+
+    &:visited,
+    &:hover {
+        color: var(--color-white);
+    }
+
+    &:focus {
+        left: 8px;
+        top: 8px;
+        text-decoration: underline;
+    }
+}
+
+// <main> takes focus from the skip link, no ring around the whole page
+main:focus {
+    outline: 0;
+}
+
+// Content pages: readable line length, and long URLs wrap instead of
+// pushing the page wider than the screen
+.qsa_content-item__body {
+    overflow-wrap: break-word;
+
+    // Heading scale below the page h1 (26px): each level is smaller than the one above
+    h2 {
+        margin: var(--spacing-s) 0 8px;
+        font-size: 24px;
+        line-height: 1.17;
+    }
+
+    h3 {
+        margin: var(--spacing-xs) 0 8px;
+        font-size: 20px;
+        line-height: 1.3;
+    }
+
+    h4 {
+        margin: var(--spacing-xs) 0 8px;
+        font-size: 18px;
+        line-height: 1.3;
+    }
+
+    p,
+    li {
+        max-width: 75ch;
+    }
+
+    a {
+        overflow-wrap: anywhere;
+    }
+}
+
+// Search header link: 24px target (WCAG 2.5.8)
+.qsa_search-header__link {
+    min-height: 24px;
+}
+
+// Breadcrumb links: 24px target
+.qsa_breadcrumb a {
+    display: inline-block;
+    padding-block: 3px;
+}
+
+// "Add field" button in the advanced search: 24px target
+#addFieldQueryRow {
+    min-height: 24px;
+    padding-block: 4px;
+}

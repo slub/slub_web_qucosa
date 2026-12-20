@@ -29,3 +29,22 @@ plugin.tx_dpf.settings.pageID {
     root = {$pageID.root}
     wizardManual = {$pageID.wizardManual}
 }
+
+# Backoffice scripts and styles of dpf and a Babel build from unpkg ride along
+# on every public page. They need jQuery, which public pages do not load, so
+# they only throw errors and add weight. Pages render the same without them.
+page.includeJS.babel >
+page.includeJSFooter.tx_dpf_pooper >
+page.includeJSFooter.tx_dpf_custom_file_input >
+page.includeJSFooter.tx_dpfFilesaver >
+page.includeJSFooter.tx_dpf_form_validators >
+page.includeJSFooter.tx_dpf_main >
+page.includeJSFooter.select2 >
+page.includeJSFooter.doubleScroll >
+page.includeJSFooter.markdown >
+page.includeJSFooter.markdown_lang >
+page.includeJSFooter.markdown_load >
+page.includeCSS.tx_dpf_backoffice >
+page.includeCSS.select2 >
+page.includeCSS.fontawesome >
+page.includeCSS.markdown >

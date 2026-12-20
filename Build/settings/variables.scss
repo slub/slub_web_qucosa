@@ -24,6 +24,9 @@ $transition-time: .3s;
 $primary:                       #cc0100;
 $primary-hover:                 #af000e;
 $primary-blue:                  #002256;
+// Text links on the light page background (4.5:1 or better, WCAG 1.4.3)
+$link:                          #0b3a9e;
+$link-visited:                  #5b2a86;
 $primary-tu-dresden:            #002256;
 $primary-tu-dresden-hover:      rgb(0, 20, 70);
 $primary-tu-chemnitz:           #458777;

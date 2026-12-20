@@ -77,6 +77,12 @@
 		<trans-unit id="search.form.addField" xml:space="preserve">
 			<source>Add field</source>
 		</trans-unit>
+		<trans-unit id="search.form.label.field" xml:space="preserve">
+			<source>Search field</source>
+		</trans-unit>
+		<trans-unit id="search.form.label.value" xml:space="preserve">
+			<source>Search term</source>
+		</trans-unit>
 		<trans-unit id="search.form.label.dateFrom" xml:space="preserve">
 			<source>Date</source>
 		</trans-unit>
