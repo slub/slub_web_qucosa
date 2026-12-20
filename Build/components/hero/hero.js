@@ -42,7 +42,7 @@ class Hero {
     }
 
     resetSearch () {
-        const heroSearch = document.querySelector('#tx-dlf-search-query')
+        const heroSearch = document.querySelector('#hero-search-query')
         const resetButton = document.querySelector('.qsa_hero__search__reset')
         heroSearch.addEventListener('input', e => {
             if (e.target.value) {
@@ -59,7 +59,7 @@ class Hero {
     }
 
     styleOnFocus () {
-        const heroSearch = document.querySelector('#tx-dlf-search-query')
+        const heroSearch = document.querySelector('#hero-search-query')
         const submitButton = document.querySelector('.qsa_hero__search button[type="submit"]')
 
         heroSearch.addEventListener('focus', e => {
