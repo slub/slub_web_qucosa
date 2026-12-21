@@ -1,19 +1,9 @@
-lib.navsearch = FLUIDTEMPLATE
-lib.navsearch {
-    file = EXT:slub_web_qucosa/Resources/Private/Templates/Page/HeroSearch.html
-    partialRootPaths {
-        0 = EXT:slub_web_qucosa/Resources/Private/Partials/Page/
-        1 = EXT:slub_web_qucosa/Resources/Private/Partials/
-    }
-    variables {
-        searchPageUrl = TEXT
-        searchPageUrl.typolink {
-            parameter = {$plugin.tx_slubwebqucosa.searchResultsPid}
-            returnLast = url
-            forceAbsoluteUrl = 0
-        }
-    }
-}
-
 # Search links in page templates (hero) must follow the current language.
 page.10.settings.searchResultsPid = {$plugin.tx_dpf.settings.searchResultsPid}
+
+# The backoffice page uses the templates of dpf, not the overrides of this extension.
+[{$plugin.tx_dpf.settings.backofficePluginPage} in tree.rootLineIds]
+    plugin.tx_dpf.view.templateRootPaths.20 >
+    plugin.tx_dpf.view.partialRootPaths.20 >
+    plugin.tx_dpf.view.layoutRootPaths.20 >
+[global]

@@ -5,20 +5,37 @@ plugin.tx_slubwebqucosa {
 	# cat=plugin.tx_slubwebqucosa/links/0141; type=int+; label= Rootpage Uid
 	rootPid = 28
   # cat=plugin.tx_slubwebqucosa/links/0142; type=int+; label= Imprint page Uid
-	imprintPid =
+	imprintPid = 34
     # cat=plugin.tx_slubwebqucosa/links/0144; type=int+; label= Search results page Uid
-    searchResultsPid =
+    searchResultsPid = 39
 }
 
 pageID {
     # cat=plugin.tx_slubwebqucosa/links/0141; type=int+; label= UID Metanavigation
-    meta = 28
+    meta = 247
     # cat=plugin.tx_slubwebqucosa/links/0141; type=int+; label= UID Wizard
-    wizard = 43
+    wizard = 41
     # cat=plugin.tx_slubwebqucosa/links/0141; type=int+; label= UID Root Page
     root = 28
     # cat=plugin.tx_slubwebqucosa/links/0141; type=int+; label= UID of the manual of the wizard
     wizardManual = 28
+}
+
+# Page and record UIDs of the UBL page tree
+plugin.tx_dpf.persistence.storagePid = 251
+module.tx_dpf.persistence.storagePid = 251
+module.tx_dpf.settings.previewPid = 40
+module.tx_dpf.settings.apiPid = 46
+
+plugin.tx_dpf.settings {
+    previewPid = 0
+    apiPid = 46
+    landingPage = 40
+    searchResultsPid = 39
+    backofficePluginPage = 242
+    searchTextTypeOptions = 76
+    searchLicensOptions = 84
+    searchCollectionOptions = 104
 }
 
 # Allgemeine Textbausteine
