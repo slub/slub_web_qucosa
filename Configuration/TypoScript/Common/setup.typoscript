@@ -161,6 +161,7 @@ page {
                 special = rootline
                 special.range = 0|-1
                 includeNotInMenu = 1
+                excludeUidList = {$pageID.meta}
                 as = menuBreadcrumb
             }
         }
