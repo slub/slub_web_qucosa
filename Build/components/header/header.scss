@@ -234,17 +234,11 @@
         font-weight: 500;
         color: inherit;
 
-        @include media-breakpoint-up(lg) {
+        @include media-breakpoint-up(md) {
             display: flex;
             align-items: center;
             position: relative;
             height: 100%;
-            padding-right: var(--spacing-nav);
-            padding-left: var(--spacing-nav);
-        }
-
-        // md to lg still shows the desktop bar, so it needs the spacing too.
-        @include media-breakpoint-between(md, lg) {
             padding-right: var(--spacing-nav);
             padding-left: var(--spacing-nav);
         }
@@ -260,7 +254,7 @@
         font-size: $font-size-small;
         color: var(--color-text-color-inverted);
 
-        @include media-breakpoint-up(lg) {
+        @include media-breakpoint-up(md) {
             display: flex;
             align-items: center;
             position: relative;
@@ -301,7 +295,7 @@
 
         &--has-submenu {
             .qsa_dropdown__items {
-                @include media-breakpoint-up(lg) {
+                @include media-breakpoint-up(md) {
                     top: 60px;
                 }
             }
@@ -356,7 +350,7 @@
                 }
             }
 
-            @include media-breakpoint-up(lg) {
+            @include media-breakpoint-up(md) {
                 @media (hover: hover) {
                     &:hover {
                         > .qsa_dropdown__button {
