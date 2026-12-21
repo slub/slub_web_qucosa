@@ -42,4 +42,3 @@ page.headerData.9999 >
 # HTML Klasse hinzufügen
 config.htmlTag_stdWrap.cObject.value = ub-leipzig
 
-plugin.tx_xmlsitemap.settings.customSitemaps.10 = https://ul.qucosa.de/sitemap_qucosa.xml
