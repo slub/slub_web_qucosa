@@ -4,6 +4,10 @@
     <f:then>
         <div class="qsa_landingpage">
 
+            <f:if condition="{internalNotice}">
+                <p class="qsa_content-area__warning" role="note"><f:translate key="landingpage.internalNotice.{internalNotice}" extensionName="dpf" /></p>
+            </f:if>
+
             <f:if condition="{embargoInfo.isEmbargoed}">
                 <div class="tx-dpf-embargo tx-dpf-metadata tx-dlf-metadata">
                     <div>
