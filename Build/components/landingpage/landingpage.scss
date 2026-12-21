@@ -163,7 +163,8 @@
         font-weight: 600;
     }
 
-    dd.author + dd.author::before {
+    dd.author + dd.author::before,
+    dd.editor + dd.editor::before {
         content: ", ";
         font-weight: 400;
     }
