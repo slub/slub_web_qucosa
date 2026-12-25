@@ -83,7 +83,7 @@ page {
             }
             30 = IMG_RESOURCE
             30 {
-                file = EXT:slub_web_qucosap/Resources/Public/Images/favicon/favicon-16x16.png
+                file = EXT:slub_web_qucosa/Resources/Public/Images/favicon/favicon-16x16.png
                 stdWrap.wrap = <link rel="icon" type="image/png" href="|" sizes="16x16">
             }
             40 = TEXT
@@ -99,7 +99,7 @@ page {
         }
     }
 
-    shortcutIcon = EXT:slub_web_qucosa/Resources/Public/Images/favicon.png
+    shortcutIcon = EXT:slub_web_qucosa/Resources/Public/Images/favicon/favicon.ico
 
     includeCSS {
         client = EXT:slub_web_qucosa/Resources/Public/Css/qsa.min.css
