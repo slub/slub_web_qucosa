@@ -4,7 +4,7 @@ page {
   bodyTag = <body id="top" itemscope itemtype="http://schema.org/WebPage">
 
   meta {
-    viewport = width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0
+    viewport = width=device-width, initial-scale=1.0
     author = SLUB Dresden - Qucosa
     description.field = description
     # set robots noindex, nofollow if no_search is set

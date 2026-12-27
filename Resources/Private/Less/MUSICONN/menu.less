@@ -148,7 +148,7 @@ header {
                         text-align: center;
                         background: url(../../Images/MUSICONN/navigation-tilde.svg) no-repeat center center;
                         background-size: 12px auto;
-                        display: block;
+                        display: none;
                         content: " ";
                     }
                 }
@@ -200,6 +200,10 @@ header {
                         font-weight: 600;
                         text-transform: none;
                         letter-spacing: normal;
+                    }
+
+                    &.active:after {
+                        display: block;
                     }
                 }
             }

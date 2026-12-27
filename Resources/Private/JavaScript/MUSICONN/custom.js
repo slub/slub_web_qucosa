@@ -3,13 +3,17 @@
 
 
 $(".trigger").click(function () {
-    $(this).toggleClass("open");
+    $(this).toggleClass("open").attr("aria-expanded", $(this).hasClass("open"));
     $('#mainnav').animate({
         height: 'toggle'
     });
 
     $('.logo').toggleClass("open");
 
+});
+
+$(document).keydown(function (event) {
+    if (event.key === 'Escape') { $('.trigger.open:visible').click().focus(); }
 });
 
 
