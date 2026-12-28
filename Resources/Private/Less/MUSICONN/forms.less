@@ -182,6 +182,15 @@ div.form-group {
 
     @media screen and (min-width: @tabletLandscapeViewportWidth) {
         top: calc(100% + 32px);
+
+        .tx-dpf {
+            .searchbox {
+                form {
+                    // The grey banner ends 250px before the right edge. The bar passes it by 30px.
+                    margin-right: 220px;
+                }
+            }
+        }
     }
 
     @media screen and (min-width: @desktopViewportWidth) {
@@ -189,7 +198,6 @@ div.form-group {
             .searchbox {
                 form {
                     margin-left: 0;
-                    margin-right: 0;
                 }
             }
         }
