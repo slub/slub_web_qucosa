@@ -1,6 +1,6 @@
 lib.navsearch = TEXT
 lib.navsearch.value (
-<div class="tx-dpf"><div class="searchbox"><form action="{$plugin.tx_slubwebqucosa.searchUrl}" method="get" id="smallsearch"><input id="tx-dlf-search-query" placeholder="Suchbegriff" type="text" name="query"><button id="submit" type="submit">Suchen</button></form></div></div>
+<div class="tx-dpf"><div class="searchbox"><form action="{$plugin.tx_slubwebqucosa.searchUrl}" method="get" id="smallsearch"><input id="tx-dlf-search-query" placeholder="Titel, Personen, Zeitschrift oder DOI" aria-label="Suche nach Titel, Personen, Zeitschrift oder DOI" type="text" name="query"><button id="submit" type="submit">Suchen</button></form></div></div>
 )
 
 lib.mainnav = HMENU
