@@ -203,8 +203,8 @@ lib.logo {
 
 # Sprachmenü
 
-lib.langnav = HMENU
-lib.langnav {
+lib.langnavMenu = HMENU
+lib.langnavMenu {
     special = language
     special.value = 0,1
     special.normalWhenNoLanguage = 0
@@ -252,6 +252,11 @@ lib.langnav {
         USERDEF2 < .ACT
     }
 }
+
+# Not cached: the page cache is shared by all landing pages, but the links
+# must lead to the document of the current request.
+lib.langnav = COA_INT
+lib.langnav.10 < lib.langnavMenu
 
 ##############
 ### CONFIG ###
